@@ -19,7 +19,13 @@ mkdir 2_star
 cd 2_star
 ```
 
-Now, let's soft link the test files over as well as our indexed files. 
+Now, let's soft link the test files over as well as our indexed files. We can check that all of our files linked appropriately with a `ls`.
+
+```
+ln -s ../../../raw_data/*fastq .
+ls -lh
+ln -s ../../../../rnaseq/raw_data/*fa .
+```
 
 ## Index the Genome with STAR
 
@@ -51,24 +57,40 @@ From here, we need to have an indexed genome. In our case, we already have one t
 
 ## Mapping with STAR
 
+We're going to create a file that contains our script in it to submit to ISAAC. 
+
+```
+touch mapstar.sh
+nano mapstar.sh
+```
+
+We're going to put the following information into our .sh file:
+
 ```
 #!/bin/bash
 #SBATCH -J star-map
 #SBATCH --nodes=1
-#SBATCH --ntasks=2
+#SBATCH --ntasks=8
 #SBATCH -A ISAAC-UTK0208
 #SBATCH -p condo-epp622
 #SBATCH -q condo
-#SBATCH -t 00:30:00
+#SBATCH -t 02:00:00
 #SBATCH --mem-per-cpu=8G
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=mhennige@utk.edu
 
 module load star
 
+time \
+for fq in *fastq
+do
+sample=$(basename $fq ".fastq")
 STAR \
---genomeDir /lustre/isaac/proj/UTK0208/rnaseq/raw_data/STAR_idx \
---runThreadN 2 \
---readFilesIn EarlyBlommingRep1_1.fastq.gz EarlyBlommingRep1_2.fastq.gz \
+--genomeDir /lustre/isaac/proj/UTK0208/rnaseq/raw_data/STAR_gtf_idx \
+--runThreadN 8 \
+--readFilesIn $fq \
 --readFilesCommand zcat \
---outFileNamePrefix EarlyBlommingRep1 \
+--outFileNamePrefix ${sample}. \
 --outSAMtype BAM SortedByCoordinate
+--quantMode TranscriptomeSAM GeneCounts
 ```
