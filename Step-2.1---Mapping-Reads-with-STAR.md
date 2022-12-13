@@ -95,3 +95,11 @@ STAR \
 --quantMode GeneCounts
 done
 ```
+
+Once we get the outputs from this, you can the do the following to figure out some information about your files:
+
+```
+cat <filename>.Log.final.out
+```
+
+In this file, we'll see several parameters describing how well our reads mapped and information about our reads.
