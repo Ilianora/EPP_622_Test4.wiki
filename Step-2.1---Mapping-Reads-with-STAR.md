@@ -92,6 +92,6 @@ STAR \
 --readFilesCommand zcat \
 --outFileNamePrefix ${sample}. \
 --outSAMtype BAM SortedByCoordinate \
---quantMode TranscriptomeSAM GeneCounts
+--quantMode GeneCounts
 done
 ```
