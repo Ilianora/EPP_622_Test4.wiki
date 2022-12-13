@@ -40,7 +40,7 @@ do
 sample=$(basename $fq ".fastq")
 /lustre/isaac/proj/UTK0208/rnaseq/software/salmon-1.9.0_linux_x86_64/bin/salmon \
 quant \
--i ../../../raw_data/salmon_transcripts_index \
+-i ../../../../raw_data/salmon_transcripts_index \
 -l A \
 -r ${fq} \
 --validateMappings \
