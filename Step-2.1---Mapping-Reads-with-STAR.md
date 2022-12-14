@@ -101,4 +101,12 @@ Once we get the outputs from this, you can the do the following to figure out so
 cat <filename>.Log.final.out
 ```
 
-In this file, we'll see several parameters describing how well our reads mapped and information about our reads. To read more about these outputs, go to ...
+In this file, we'll see several parameters describing how well our reads mapped and information about our reads. To read more about these outputs, go to 
+
+```
+grep 'Number of input reads' *Log.final.out
+grep 'Uniquely mapped reads number' *Log.final.out
+grep 'Uniquely mapped reads %' *Log.final.out
+grep 'Uniquely mapped reads number' *stats.txt
+
+```
