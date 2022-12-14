@@ -7,11 +7,10 @@ mkdir 3_salmon
 cd 3_salmon
 ```
 
-We'll have to link our files over again. Remember, we need both our samples and indexed files here.
+We'll have to link our files over again. 
 
 ```
 ln -s ../2_star/*fastq .
-ln -s ../2_star/*fa .
 ```
 
 Now, let's prepare our SBATCH submission. 
