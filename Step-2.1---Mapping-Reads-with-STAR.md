@@ -77,7 +77,7 @@ We're going to put the following information into our .sh file:
 #SBATCH -t 02:00:00
 #SBATCH --mem-per-cpu=8G
 #SBATCH --mail-type=BEGIN,END,FAIL
-#SBATCH --mail-user=mhennige@utk.edu
+#SBATCH --mail-user=<yourusername>@utk.edu
 
 module load star
 
@@ -89,7 +89,6 @@ STAR \
 --genomeDir /lustre/isaac/proj/UTK0208/rnaseq/raw_data/STAR_gtf_idx \
 --runThreadN 8 \
 --readFilesIn $fq \
---readFilesCommand zcat \
 --outFileNamePrefix ${sample}. \
 --outSAMtype BAM SortedByCoordinate \
 --quantMode GeneCounts
@@ -102,4 +101,4 @@ Once we get the outputs from this, you can the do the following to figure out so
 cat <filename>.Log.final.out
 ```
 
-In this file, we'll see several parameters describing how well our reads mapped and information about our reads.
+In this file, we'll see several parameters describing how well our reads mapped and information about our reads. To read more about these outputs, go to ...
