@@ -101,7 +101,7 @@ Once we get the outputs from this, you can the do the following to figure out so
 cat <filename>.Log.final.out
 ```
 
-In this file, we'll see several parameters describing how well our reads mapped and information about our reads. To read more about these outputs, go to 
+In this file, we'll see several parameters describing how well our reads mapped and information about our reads. Below I have included a way to use `grep` to get these numbers printed out alongside the sample IDs.
 
 ```
 grep 'Number of input reads' *Log.final.out
@@ -113,4 +113,13 @@ grep '% of reads unmapped: too many mismatches' *Log.final.out
 grep '% of reads unmapped: too short' *Log.final.out
 grep '% of reads unmapped: other' *Log.final.out
 grep '% of chimeric reads' *Log.final.out
+```
+
+What if we're interested in certain genes? I have code below using `grep` again to pull out the information from a specific file. Importantly, this does not include column headers. You can review STAR documentation to understand what exactly this is doing, but essentially the first column of numbers (technically the second column) is what I'm interested in - the number of reads mapped regardless of strand.
+
+```
+grep 'Prupe.6G364900' *.ReadsPerGene.out.tab
+grep 'Prupe.1G531100' *.ReadsPerGene.out.tab
+grep 'Prupe.1G531400' *.ReadsPerGene.out.tab
+grep 'Prupe.1G549600' *.ReadsPerGene.out.tab
 ```
