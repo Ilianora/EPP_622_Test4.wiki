@@ -56,6 +56,18 @@ The flags mean the following when running Salmon:
 > * `-o` is our output sample name
 > * `--threads` is the number of threads to use
 
+Then, we use `ctrl+x` to exit nano, select `y` to save, and then we will run the script.
+
+```
+sbatch mapsalmon.sh
+```
+
+We can check the queue by typing...
+
+```
+squeue -p condo-epp622
+```
+
 To grep the mapping information from the Salmon output file, I wrote a for loop to pull it out.
 
 ```
