@@ -54,6 +54,7 @@ To grep the files, I wrote a for loop to pull it out.
 for fq in *fastq
 do
 sample=$(basename $fq ".fastq")
+echo "COMPLETED ${sample}"
 grep 'Number of mappings discarded because of alignment score' ${sample}/logs/salmon_quant.log
 grep 'Number of fragments entirely discarded because of alignment score' ${sample}/logs/salmon_quant.log
 grep 'Number of fragments discarded because they are best-mapped to decoys' ${sample}/logs/salmon_quant.log
