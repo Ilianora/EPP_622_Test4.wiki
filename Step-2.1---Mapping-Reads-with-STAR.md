@@ -19,12 +19,11 @@ mkdir 2_star
 cd 2_star
 ```
 
-Now, let's soft link the test files over as well as our indexed files. We can check that all of our files linked appropriately with a `ls`.
+Now, let's soft link the test files over. We can check that all of our files linked appropriately with a `ls`.
 
 ```
 ln -s ../../../raw_data/*fastq .
 ls -lh
-ln -s ../../../../rnaseq/raw_data/*fa .
 ```
 
 ## Index the Genome with STAR
@@ -94,6 +93,14 @@ STAR \
 --quantMode GeneCounts
 done
 ```
+
+The flags specified above mean the following:
+> * `--genomeDir` is the directory of our reference indexed genome
+> * `--runThreadN` is the number of threads
+> * `--readFilesIn` are the file names that we'd like to run
+> * `--outFileNamePrefix` tells STAR how to name the files when it's finished mapping
+> * `--outSAMtype` tells the file format to output and how we want it organized
+> * `--quantMode` is an additional parameter where we specified here that we wanted the counts of genes
 
 Once we get the outputs from this, you can the do the following to figure out some information about your files:
 
