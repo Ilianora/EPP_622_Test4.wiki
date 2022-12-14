@@ -56,7 +56,7 @@ The flags mean the following when running Salmon:
 > * `-o` is our output sample name
 > * `--threads` is the number of threads to use
 
-To grep the files, I wrote a for loop to pull it out.
+To grep the mapping information from the Salmon output file, I wrote a for loop to pull it out.
 
 ```
 for fq in *fastq
