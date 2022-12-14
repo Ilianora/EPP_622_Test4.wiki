@@ -107,6 +107,10 @@ In this file, we'll see several parameters describing how well our reads mapped 
 grep 'Number of input reads' *Log.final.out
 grep 'Uniquely mapped reads number' *Log.final.out
 grep 'Uniquely mapped reads %' *Log.final.out
-grep 'Uniquely mapped reads number' *stats.txt
-
+grep '% of reads mapped to multiple loci' *Log.final.out
+grep '% of reads mapped to too many loci' *Log.final.out
+grep '% of reads unmapped: too many mismatches' *Log.final.out
+grep '% of reads unmapped: too short' *Log.final.out
+grep '% of reads unmapped: other' *Log.final.out
+grep '% of chimeric reads' *Log.final.out
 ```
