@@ -62,3 +62,20 @@ grep 'Number of fragments discarded because they have only dovetail (discordant)
 grep 'Mapping rate' ${sample}/logs/salmon_quant.log
 done
 ```
+
+To pull out genes of interest, I wrote a for loop to pull out the names of the files and then go into the folders to pull out the information from the quant.sf file that Salmon outputs.
+
+```
+for fq in *fastq
+do
+sample=$(basename $fq ".fastq")
+echo "COMPLETED ${sample}"
+grep 'Prupe.6G364900.1' ${sample}/quant.sf
+grep 'Prupe.1G531100.1' ${sample}/quant.sf
+grep 'Prupe.1G531100.2' ${sample}/quant.sf
+grep 'Prupe.1G531400.1' ${sample}/quant.sf
+grep 'Prupe.1G549600.1' ${sample}/quant.sf
+grep 'Prupe.1G549600.2' ${sample}/quant.sf
+grep 'Prupe.1G549600.3' ${sample}/quant.sf
+done
+```
