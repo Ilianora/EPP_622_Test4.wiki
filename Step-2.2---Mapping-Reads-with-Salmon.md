@@ -39,7 +39,7 @@ do
 sample=$(basename $fq ".fastq")
 /lustre/isaac/proj/UTK0208/rnaseq/software/salmon-1.9.0_linux_x86_64/bin/salmon \
 quant \
--i ../../../../raw_data/salmon_transcripts_index \
+-i ../../../../rnaseq/raw_data/salmon_transcripts_index/ \
 -l A \
 -r ${fq} \
 --validateMappings \
@@ -47,6 +47,14 @@ quant \
 --threads 4
 done
 ```
+
+The flags mean the following when running Salmon:
+> * `-i` is where our indexed files are located
+> * `-l` is telling Salmon what types of files we have
+> * `-r` is telling Salmon that we don't have read 1 and read 2, just this single file
+> * `--validateMappings` is the mapping strategy (now the default in Salmon 1.9.0)
+> * `-o` is our output sample name
+> * `--threads` is the number of threads to use
 
 To grep the files, I wrote a for loop to pull it out.
 
