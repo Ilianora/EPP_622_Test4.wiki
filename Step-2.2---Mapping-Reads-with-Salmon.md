@@ -47,3 +47,17 @@ quant \
 --threads 4
 done
 ```
+
+To grep the files, I wrote a for loop to pull it out.
+
+```
+for fq in *fastq
+do
+sample=$(basename $fq ".fastq")
+grep 'Number of mappings discarded because of alignment score' ${sample}/logs/salmon_quant.log
+grep 'Number of fragments entirely discarded because of alignment score' ${sample}/logs/salmon_quant.log
+grep 'Number of fragments discarded because they are best-mapped to decoys' ${sample}/logs/salmon_quant.log
+grep 'Number of fragments discarded because they have only dovetail (discordant) mappings to valid targets' ${sample}/logs/salmon_quant.log
+grep 'Mapping rate' ${sample}/logs/salmon_quant.log
+done
+```
