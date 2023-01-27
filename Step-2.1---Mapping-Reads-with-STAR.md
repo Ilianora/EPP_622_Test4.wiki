@@ -40,9 +40,9 @@ From here, we need to have an indexed genome. In our case, we already have one t
 > #SBATCH -q condo
 > #SBATCH -t 00:30:00
 > #SBATCH --mem-per-cpu=16G
-
+>
 > module load star
-
+>
 > STAR \
 > --runMode genomeGenerate \
 > --genomeDir STAR_idx \
